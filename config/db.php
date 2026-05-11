@@ -18,11 +18,28 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 // ─────────────────────────────────────────────────────────────────────────────
 
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'smart_parking');
-define('DB_USER', 'root');
-define('DB_PASS', 'Abhishek@oracle_2005');
-define('DB_CHARSET', 'utf8mb4');
+// ── Load Environment Variables ───────────────────────────────────────────────
+if (file_exists(__DIR__ . '/../.env')) {
+    $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    foreach ($lines as $line) {
+        if (strpos(trim($line), '#') === 0) continue;
+        $parts = explode('=', $line, 2);
+        if (count($parts) === 2) {
+            $key = trim($parts[0]);
+            $value = trim($parts[1]);
+            putenv("$key=$value");
+            $_ENV[$key] = $value;
+        }
+    }
+}
+// ─────────────────────────────────────────────────────────────────────────────
+
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_NAME', getenv('DB_NAME') ?: 'smart_parking');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') ?: '');
+define('DB_CHARSET', getenv('DB_CHARSET') ?: 'utf8mb4');
+
 
 function getDB(): PDO
 {
