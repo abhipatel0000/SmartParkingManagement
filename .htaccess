@@ -1,0 +1,10 @@
+Options -Indexes
+
+# Auto-prepend the tab-session bootstrap to EVERY PHP file.
+# This ensures session_name() is called with the tab ID BEFORE
+# any individual file calls session_start(), giving each tab its own session.
+# Note: display_errors is turned Off so PHP warnings don't corrupt JSON responses.
+
+php_value auto_prepend_file "F:/xampp/htdocs/Smart Parking Management System/config/session.php"
+php_flag display_errors Off
+php_flag log_errors On
